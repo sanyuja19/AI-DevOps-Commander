@@ -1,0 +1,6 @@
+# ============================================================
+# Development/testing dependencies only — NOT needed to run the app.
+# Install with: pip install -r requirements-dev.txt
+# ============================================================
+
+pytest==9.1.1

@@ -1,0 +1,109 @@
+# ============================================================
+# Milestone 1 — Backend Foundation
+# Only the packages needed to run a basic FastAPI server with
+# environment-based configuration. More packages are added
+# milestone-by-milestone (RAG, LangGraph, Gemini, etc.)
+# ============================================================
+
+# ASGI web framework — how we expose HTTP endpoints
+# NOTE: bumped from 0.115.0 (Milestone 1) to resolve a real dependency
+# conflict introduced in Milestone 12: fastapi 0.115.0 caps
+# starlette<0.39.0, but streamlit needs starlette>=0.46.0. Re-tested the
+# full test suite after this bump (see Milestone 12 notes) to confirm no
+# regressions — FastAPI's public API (FastAPI(), APIRouter,
+# HTTPException, Pydantic models) has been stable across this range.
+fastapi==0.141.1
+
+# ASGI server that actually runs FastAPI (fastapi itself has no server)
+uvicorn[standard]==0.52.1
+
+# Loads variables from a .env file into the environment (used indirectly
+# by pydantic-settings below)
+python-dotenv==1.0.1
+
+# Settings management: lets us define a typed Settings class that reads
+# from environment variables / .env automatically, with validation
+pydantic-settings==2.6.1
+
+# ============================================================
+# Milestone 2 — GitHub Repository Cloning
+# ============================================================
+
+# Pure-Python wrapper around the `git` CLI — clone repos programmatically
+GitPython==3.1.43
+
+# ============================================================
+# Milestone 4 — RAG Pipeline
+# ============================================================
+
+# Splits long documents into overlapping chunks suitable for embedding.
+# Only the splitter sub-package — full `langchain` arrives if/when we
+# need chains/agents beyond what langchain-core provides.
+# NOTE: pinned to the 1.x line (not 0.3.x) because langchain-google-genai
+# 4.x (added in Milestone 5) requires langchain-core>=1.3.2, and
+# langchain-text-splitters 0.3.x caps langchain-core at <0.4.0 — a real
+# resolver conflict caught by testing, not assumed away.
+langchain-text-splitters==1.1.2
+
+# Generates vector embeddings from text locally (no external API needed)
+sentence-transformers==3.3.1
+
+# Local, persistent vector database for storing and querying embeddings
+chromadb==0.5.23
+
+# Pinned explicitly: chromadb 0.5.23's telemetry code calls posthog's old
+# capture() signature, which posthog >=3.0 changed (breaking, unpinned
+# transitive dependency). Without this pin, pip resolves the newest
+# posthog and every ChromaDB operation logs telemetry errors.
+posthog==2.4.2
+
+# ============================================================
+# Milestone 5 — Gemini Integration
+# ============================================================
+
+# LangChain's official Gemini integration. Pulls in langchain-core
+# (prompt templates, message types) as a dependency — full `langchain`
+# isn't needed yet; that arrives in Milestone 6 for LangGraph.
+langchain-google-genai==4.2.5
+
+# ============================================================
+# Milestone 6 — LangGraph Master Router
+# ============================================================
+
+# Orchestrates multi-node agent graphs with shared state and conditional
+# routing. Compatible with the langchain-core 1.x already pulled in above.
+langgraph==1.2.10
+
+# ============================================================
+# Milestone 8 — Docker Agent + Auto-PR
+# ============================================================
+
+# HTTP client for calling the GitHub REST API directly (opening pull
+# requests) — GitPython only handles local git operations and pushing,
+# not the PR-creation API itself.
+requests==2.34.2
+
+# ============================================================
+# Milestone 12 — Streamlit Dashboard
+# ============================================================
+
+# The frontend framework itself. Talks to the FastAPI backend over HTTP
+# (via the `requests` library above) — it never imports backend code
+# directly, keeping frontend and backend fully decoupled processes.
+streamlit==1.61.1
+
+# ============================================================
+# Milestone 15 — Final Testing
+# ============================================================
+
+# Test runner for the automated regression suite in backend/tests/
+pytest==8.3.4
+
+# ============================================================
+# Milestone 5 — Gemini Integration
+# ============================================================
+
+# Official Google SDK for calling Gemini models directly — no LangChain
+# LLM-wrapper layer needed; LangGraph (Milestone 6) works with plain
+# functions, so we keep this dependency minimal until there's a reason not to.
+google-generativeai==0.8.3

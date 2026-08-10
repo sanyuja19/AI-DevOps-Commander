@@ -1,0 +1,23 @@
+# --- Secrets ---
+.env
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# --- SQLite conversation history (local runtime data, not source) ---
+data/conversations.db
+
+# --- Generated project data (never commit cloned repos or vector DBs) ---
+data/repositories/*
+!data/repositories/.gitkeep
+data/chroma_db/*
+!data/chroma_db/.gitkeep
+
+# --- Editor / OS ---
+.vscode/
+.DS_Store
