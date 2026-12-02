@@ -8,12 +8,6 @@ code, and generates (and can auto-PR) Dockerfiles, CI/CD workflows, and
 Infrastructure-as-Code — powered by RAG, LangGraph multi-agent
 orchestration, and Google Gemini.
 
-## Status
-
-✅ All 16 milestones complete, including the two signature features
-(DevOps Readiness Score, Auto-PR) added beyond the original scope. See
-`docs/architecture-decisions.md` for why those were prioritized.
-
 ## Architecture
 
 ```
@@ -64,58 +58,13 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Edit `.env` and set at minimum `GEMINI_API_KEY` (get one at
-https://aistudio.google.com/apikey). `GITHUB_TOKEN` is only needed for
-the auto-PR features — see below.
-
-Then run both processes (in separate terminals):
-
-```bash
-# Terminal 1 — backend
-cd backend
-uvicorn main:app --reload
-
-# Terminal 2 — frontend
-cd frontend
-streamlit run Home.py
-```
-
-Visit `http://localhost:8000/docs` for interactive API documentation, or
-`http://localhost:8501` for the Streamlit dashboard.
-
-## Running the test suite
-
-```bash
-pip install -r requirements-dev.txt
-cd backend
-pytest
-```
-
-See `docs/testing.md` for what is and isn't covered by automated tests,
-and why.
-
-## Usage guide
 
 **Via the dashboard:** clone a repo in the sidebar, review its Readiness
 Score on the Home page, ask questions on the Chat page, preview/PR
 Docker+CI+Infra artifacts on the Artifacts page, and paste failing logs
 on the Logs page.
+ e.g. to ask a question:
 
-**Via the API directly**, e.g. to ask a question:
-
-```bash
-curl -X POST http://localhost:8000/repository/clone \
-  -H "Content-Type: application/json" \
-  -d '{"repo_url": "https://github.com/your-username/your-repo"}'
-
-curl -X POST http://localhost:8000/rag/your-repo/index
-
-curl -X POST http://localhost:8000/agents/your-repo/route \
-  -H "Content-Type: application/json" \
-  -d '{"question": "explain the project architecture"}'
-```
-
-Full endpoint reference: `docs/api-reference.md`.
 
 ## Auto-PR: what you need to know before using it
 
